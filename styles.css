@@ -1,0 +1,84 @@
+:root{
+  --row-h:34px; --cell-w:132px; --sticky-w:96px; --head-h:74px; --head-h-coll:38px;
+  --ink:#1d2733; --line:#c9d2dc; --accent:#1456b8; --accent-soft:#dceaff;
+  --ok:#1d7a46; --ok-bg:#dff5e8; --seal:#8a6d1c; --seal-bg:#f6edcf;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:13px/1.45 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f3f5f8}
+body{display:flex;flex-direction:column;overflow:hidden}
+
+.topbar{flex:0 0 auto;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+.topbar h1{margin:0 0 4px;font-size:16px}
+.stats{color:#5b6b7d;font-size:12px;margin-bottom:6px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.badge{display:inline-block;min-width:18px;margin-left:5px;padding:0 5px;border-radius:9px;background:var(--accent);color:#fff;font-size:11px;text-align:center}
+
+main{flex:1 1 auto;position:relative;min-height:0;display:flex}
+.grid{flex:1 1 auto;overflow:auto;position:relative;outline:none;background:#fff}
+table{border-collapse:separate;border-spacing:0;table-layout:fixed}
+col.batch-col{width:var(--sticky-w)}
+col.proc-col{width:var(--cell-w)}
+th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0;height:var(--row-h);overflow:hidden}
+thead th{position:sticky;top:0;z-index:3;background:#eef2f7;height:var(--head-h);vertical-align:bottom;padding:6px 4px;font-weight:600;text-align:center}
+thead th .code{display:block;color:#5b6b7d;font-size:11px}
+thead th .pname{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid.titles-collapsed thead th{height:var(--head-h-coll);vertical-align:middle}
+.grid.titles-collapsed thead th .pname{display:none}
+th.sticky,td.sticky{position:sticky;left:0;z-index:2;background:#f7f9fc;width:var(--sticky-w);text-align:center}
+thead th.sticky{z-index:4}
+tbody tr:nth-child(even) td.sticky{background:#eef2f7}
+
+td .cell-btn{width:100%;height:100%;border:0;border-radius:0;background:transparent;padding:0 4px;display:flex;align-items:center;gap:4px;justify-content:flex-start;text-align:left}
+td .dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#c3ccd6}
+td.signed .dot{background:var(--ok)}
+td.sealed .cell-btn{background:var(--seal-bg);color:var(--seal)}
+td.sealed .dot{background:var(--seal)}
+td.signed .cell-btn{background:var(--ok-bg)}
+td.selected{outline:2px solid var(--accent);outline-offset:-2px}
+td.selected .cell-btn{background:var(--accent-soft)}
+td .clabel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+
+.actionbar{flex:0 0 auto;display:flex;align-items:center;gap:16px;justify-content:space-between;
+  padding:8px 14px 8px 194px;background:#fff;border-top:1px solid var(--line);z-index:6;min-height:52px}
+.identity{display:flex;gap:14px;flex-wrap:wrap}
+.id-line strong{font-weight:600}
+.seal-flag{color:var(--seal);background:var(--seal-bg);border-radius:4px;padding:1px 8px}
+.actions{display:flex;gap:10px}
+/* 确认键左锚定且宽度固定：折叠标题、横向跳转、视口 1280→420 后视口坐标保持不变。 */
+#signBtn{position:fixed;left:12px;bottom:10px;width:168px;z-index:7;
+  background:var(--accent);border-color:var(--accent);color:#fff}
+#signBtn:hover:not(:disabled){color:#fff;opacity:.92}
+#signBtn:disabled{background:#8aa6cc;border-color:#8aa6cc}
+
+.live{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#23303d;color:#fff;
+  padding:8px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:80vw;z-index:20}
+.live.show{opacity:1}
+
+.voucher-panel{position:absolute;top:0;right:0;bottom:0;width:min(360px,90%);background:#fff;border-left:1px solid var(--line);
+  box-shadow:-6px 0 18px rgba(20,40,70,.12);z-index:8;display:flex;flex-direction:column}
+.voucher-panel[hidden]{display:none}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.panel-head h2{margin:0;font-size:14px}
+#voucherList{list-style:none;margin:0;padding:8px;overflow:auto}
+#voucherList li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+#voucherList .v-meta{font-weight:600;margin-bottom:4px}
+#voucherList .v-sub{color:#5b6b7d;font-size:12px;margin-bottom:6px}
+#voucherList button{padding:3px 10px;font-size:12px}
+
+.modal-mask{position:fixed;inset:0;background:rgba(15,25,40,.42);display:flex;align-items:center;justify-content:center;z-index:30}
+.modal{background:#fff;border-radius:10px;width:min(520px,92vw);max-height:86vh;overflow:auto;padding:18px 20px}
+.modal h2{margin:0 0 10px;font-size:15px}
+.modal .kv{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;margin-bottom:12px}
+.modal label{display:block;margin:8px 0 4px}
+.modal input,.modal textarea{width:100%;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px}
+.modal .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.modal .muted{color:#5b6b7d;font-size:12px}
+
+@media (max-width:560px){
+  :root{--cell-w:104px;--sticky-w:72px}
+  .topbar h1{font-size:14px}
+  .identity{gap:8px;font-size:12px}
+}

@@ -1,0 +1,14 @@
+{
+  "name": "fe-sec-020-handover-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "playwright test",
+    "size": "node scripts/measure-bundle.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

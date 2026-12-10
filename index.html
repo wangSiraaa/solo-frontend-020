@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电子装配复查交接台</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>电子装配复查交接台</h1>
+  <div id="startupStats" class="stats" aria-live="polite"></div>
+  <div class="toolbar">
+    <button id="jumpStart" type="button">跳到首端</button>
+    <button id="jumpEnd" type="button">跳到末端</button>
+    <button id="toggleTitles" type="button" aria-pressed="false">折叠长标题</button>
+    <button id="openVouchers" type="button">复查凭条<span id="voucherCount" class="badge">0</span></button>
+  </div>
+</header>
+
+<main>
+  <div id="grid" class="grid" tabindex="0" role="grid"
+       aria-rowcount="61" aria-colcount="49" aria-label="批次工序复查宽表">
+    <table id="gridTable">
+      <colgroup id="gridCols"></colgroup>
+      <thead id="gridHead"></thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+
+  <aside id="voucherPanel" class="voucher-panel" hidden aria-label="复查凭条列表">
+    <div class="panel-head">
+      <h2>复查凭条</h2>
+      <button id="closeVouchers" type="button" aria-label="关闭凭条面板">×</button>
+    </div>
+    <ul id="voucherList"></ul>
+  </aside>
+</main>
+
+<footer class="actionbar" aria-label="当前选中工序操作条">
+  <div class="identity">
+    <span class="id-line">批号：<strong id="selBatch">—</strong></span>
+    <span class="id-line">工序：<strong id="selProc">—</strong></span>
+    <span class="id-line">名称：<strong id="selName">—</strong></span>
+    <span class="id-line seal-flag" id="selSeal" hidden>已封存</span>
+  </div>
+  <div class="actions">
+    <button id="detailBtn" type="button" disabled>查看明细</button>
+    <button id="signBtn" type="button" disabled>签复查单（Enter）</button>
+  </div>
+</footer>
+
+<div id="live" class="live" role="status" aria-live="assertive"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
